@@ -1,4 +1,5 @@
 const express = require('express');
+const cors = require('cors');
 const authRoutes = require('./routes/auth.routes');
 const licenciasRoutes = require('./routes/licencias.routes');
 const usuariosRoutes = require('./routes/usuarios.routes');
@@ -11,6 +12,7 @@ const controlRoutes = require('./routes/control.routes');
 
 const app = express();
 
+app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 
 app.get('/', (req, res) => {
